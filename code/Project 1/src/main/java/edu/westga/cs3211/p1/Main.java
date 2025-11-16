@@ -15,7 +15,7 @@ import javafx.scene.layout.Pane;
  */
 public class Main extends Application {
 
-	private static final String WINDOW_TITLE = "Greetings";
+	private static final String WINDOW_TITLE = "Inventorious";
 	private static final String GUI_FXML = "view/hello.fxml";
 
 	@Override

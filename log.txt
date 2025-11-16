@@ -1,0 +1,19 @@
+commit b33189e44c7208f01d440bfa94feb0d732e9843c
+Author: Cade Allred <callred3@my.westga.edu>
+Date:   Sat Nov 15 18:53:18 2025 -0500
+
+    changed some names, added more documentation, began adding loginChecker.
+
+commit 737dc74e6633c19579c42f2a83ce461f1cb622fb
+Author: Cade Allred <callred3@my.westga.edu>
+Date:   Thu Nov 13 15:51:56 2025 -0500
+
+    Adding Initial Proj/Docs
+    
+    Added a base project into code folder and the partial class diagram into documentation
+
+commit 4d94b8d69f901319454653abcd04df89701dcc79
+Author: Cade Joshua Allred <dvjeKMD76TK9KM@duck.com>
+Date:   Thu Nov 13 15:44:40 2025 -0500
+
+    Initial commit
