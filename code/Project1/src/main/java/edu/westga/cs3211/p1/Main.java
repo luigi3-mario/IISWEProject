@@ -1,8 +1,6 @@
 package edu.westga.cs3211.p1;
 
-import java.io.File;
 import java.io.IOException;
-import java.net.URL;
 
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;

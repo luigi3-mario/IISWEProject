@@ -1,11 +1,9 @@
 package edu.westga.cs3211.p1.view;
 
 import edu.westga.cs3211.p1.viewmodel.LoginViewModel;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 
-import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 
 /**
@@ -17,19 +15,11 @@ import javafx.scene.control.TextField;
 public class LoginCodeBehind {
 
 	@FXML
-	private TextField userNameTextField;
+	private TextField inputTextField;
 	
-	@FXML
-	private TextField passwordTextField;
 
 	@FXML
-	private Button loginButton;
-
-	@FXML
-	private Label userNameLabel;
-	
-	@FXML
-	private Label passwordLabel;
+	private Button submitButton;
 
 	private LoginViewModel viewModel;
 
@@ -50,13 +40,11 @@ public class LoginCodeBehind {
 	}
 
 	private void bindComponentsToViewModel() {
-		this.userNameTextField.textProperty().bindBidirectional(this.viewModel.userNameProperty());
-		this.passwordTextField.textProperty().bindBidirectional(this.viewModel.userNameProperty());
+		this.inputTextField.textProperty().bindBidirectional(this.viewModel.textFieldProperty());
 	}
 	
 	@FXML
-	void handleLogin() {
-		this.viewModel.tryLogin();
+	void submit() {
+		this.viewModel.onSubmit();
 	}
-
 }

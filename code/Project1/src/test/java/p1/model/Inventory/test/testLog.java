@@ -4,10 +4,8 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
-import java.time.temporal.Temporal;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.*;
 
 import org.junit.jupiter.api.Test;
 
@@ -21,7 +19,6 @@ import edu.westga.cs3211.p1.model.Inventory.Transaction;
 class testLog {
 	private Inventory inventory;
 	private static final StockItem defaultItem1 = new StockItem("nothing", 5, false, false, false);
-	private static final StockItem defaultItem2 = new StockItem("nothing", 5, true, true, true);
 	private static final Compartment aft = new Compartment("aft", 500, false, false);
 	private static final CrewMate defaultCrewMate = new CrewMate("me", "lol", CrewMateRole.CrewMate);
 	

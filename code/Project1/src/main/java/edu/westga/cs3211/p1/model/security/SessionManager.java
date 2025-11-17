@@ -1,0 +1,28 @@
+package edu.westga.cs3211.p1.model.security;
+
+import edu.westga.cs3211.p1.model.Crew.Crew;
+import edu.westga.cs3211.p1.model.Crew.CrewMate;
+import edu.westga.cs3211.p1.model.Crew.CurrentCrew;
+/**
+ * Checks login info
+ * @author Cade Allred
+ * @version 15 Nov 2025
+ */
+public class SessionManager {
+	private Crew currentCrew;
+	private CrewMate signedInCrewMate;
+	
+	public SessionManager() {
+		this.currentCrew = CurrentCrew.createCrew();
+	}
+	
+	public Boolean tryLogin(String username, String password) {
+		try {
+			CrewMate crewMateTryingToLogin = this.currentCrew.getCrewMateByName(username);
+			return crewMateTryingToLogin.checkPassword(password);
+		}
+		catch(NullPointerException exception) {
+			return false;
+		}
+	}
+}

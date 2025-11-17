@@ -1,10 +1,7 @@
 package edu.westga.cs3211.p1.model.Crew;
 
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
-import java.util.Collection;
 import java.util.HashMap;
+import java.util.Map;
 
 public class Crew{
 	

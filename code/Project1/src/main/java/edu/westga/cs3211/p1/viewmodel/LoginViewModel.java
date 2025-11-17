@@ -1,6 +1,10 @@
 package edu.westga.cs3211.p1.viewmodel;
 
-import edu.westga.cs3211.p1.model.login.LoginModel;
+import java.io.InputStream;
+import java.io.StringReader;
+import java.util.Scanner;
+
+import edu.westga.cs3211.p1.model.security.SessionManager;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.StringProperty;
 
@@ -13,43 +17,43 @@ import javafx.beans.property.StringProperty;
 
 public class LoginViewModel {
 
-	private StringProperty userNameProperty;
-	private StringProperty passwordProperty;
-	private LoginModel loginModel;
+	private StringProperty textFieldProperty;
+	private SessionManager loginModel;
+	
+	private String userName;
+	private String password;
+	
+	private String input;
+	private StringReader reader;
+	private Scanner scanner;
 
 	/**
 	 * Instantiates a new login view model.
 	 */
 	public LoginViewModel() {
-		this.userNameProperty = new SimpleStringProperty("");
-		this.passwordProperty = new SimpleStringProperty("");
-		this.loginModel = new LoginModel();
+		this.textFieldProperty = new SimpleStringProperty("");
+		this.loginModel = new SessionManager();
+		//this.reader = new StringReader(this.input);
+		//this.scanner = new Scanner(this.reader);
+		//this.tryLogin();
 	}
 
 	/**
-	 * Gets the userName property.
+	 * Gets the textField property.
 	 *
-	 * @return the nameProperty
+	 * @return the contents of the field
 	 */
-	public StringProperty userNameProperty() {
-		return this.userNameProperty;
+	public StringProperty textFieldProperty() {
+		return this.textFieldProperty;
 	}
 	
-	/**
-	 * Gets the password property
-	 * 
-	 * @return the password property
-	 */
-	public StringProperty passwordProperty() {
-		return this.passwordProperty;
+	public void onSubmit() {
+		this.input = this.textFieldProperty.getValue();
 	}
 	
 	public void tryLogin() {
-		if(this.loginModel.CheckLogin(this.userNameProperty.get(), this.passwordProperty.get())) {
-			return; //TODO implement changing page
+		this.userName = this.scanner.nextLine();
+		this.password = this.scanner.nextLine();
+		this.loginModel.tryLogin(this.userName, this.password);
 		}
-		else {
-			return; //TODO implement alert for incorrect password
-		}
-	}
 }
