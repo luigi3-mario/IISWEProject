@@ -8,6 +8,9 @@ public class StockItem {
 	private Boolean isPerishable;
 	private String expirationDate;
 	
+	public static StockItem defaultItem = new StockItem("nothing", 5, false, false, false);
+	public static StockItem defaultFlammable = new StockItem("flammable nothing", 5, false, true, false);
+	
 	public String getType() {
 		return this.type;
 	}

@@ -4,7 +4,7 @@ import java.lang.reflect.Method;
 import java.util.AbstractMap.SimpleEntry;
 
 import edu.westga.cs3211.p1.model.Crew.CrewMateRole;
-import edu.westga.cs3211.p1.Actions.ModelAction;
+import edu.westga.cs3211.p1.model.credentialCheck.CheckCredentials;
 import edu.westga.cs3211.p1.model.Crew.CrewMate;
 
 public class Command extends SimpleEntry<String, Method> {
@@ -12,7 +12,7 @@ public class Command extends SimpleEntry<String, Method> {
 	private String description;
 	
 	
-	public Command(String key, String description, Method method, ModelAction action) {
+	public Command(String key, String description, Method method, CheckCredentials action) {
 		super(key, method); 
 		this.description = description;
 	}
