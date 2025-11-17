@@ -34,7 +34,7 @@ public class Main extends Application {
 
 	private Pane loadGui() throws IOException {
 		FXMLLoader loader = new FXMLLoader();
-		loader.setLocation(getClass().getResource(GUI_FXML));//FIXME
+		loader.setLocation(getClass().getResource(GUI_FXML));
 		
 		return (Pane) loader.load();
 	}

@@ -3,23 +3,37 @@ package edu.westga.cs3211.p1.model.Crew;
 import java.util.HashMap;
 import java.util.Map;
 
-public class Crew{
+/**
+ * represents all crewMates on the ship
+ * @version 17 Nov 2025
+ * @author Cade Allred
+ */
+public class Crew {
 	
-	private Map<String, CrewMate> CrewMates;
+	private Map<String, CrewMate> crewMates;
 	
 	/**
 	 * do not use this. Use CurrentCrew.createCrew.
 	 */
 	public Crew() {
-		this.CrewMates = new HashMap<String, CrewMate>();
+		this.crewMates = new HashMap<String, CrewMate>();
 	}
 	
+	/**
+	 * adds a new CrewMate to the Crew
+	 * @param newCrewMate the new CrewMate
+	 */
 	public void addCrewMate(CrewMate newCrewMate) {
-		this.CrewMates.put(newCrewMate.getName(), newCrewMate);
+		this.crewMates.put(newCrewMate.getName(), newCrewMate);
 	}
 	
+	/**
+	 * gets the CrewMate with the specified name
+	 * @param name the CrewMate's name
+	 * @return the CrewMate
+	 */
 	public CrewMate getCrewMateByName(String name) {
-		return this.CrewMates.get(name);
+		return this.crewMates.get(name);
 	}
 	
 }
