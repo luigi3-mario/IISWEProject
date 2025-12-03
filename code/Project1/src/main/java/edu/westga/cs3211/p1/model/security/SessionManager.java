@@ -29,6 +29,7 @@ public class SessionManager {
 	public Boolean tryLogin(String username, String password) {
 		try {
 			CrewMate crewMateTryingToLogin = this.currentCrew.getCrewMateByName(username);
+			this.signedInCrewMate = this.currentCrew.getCrewMateByName(username);
 			return crewMateTryingToLogin.checkPassword(password);
 		} catch (NullPointerException exception) {
 			return false;

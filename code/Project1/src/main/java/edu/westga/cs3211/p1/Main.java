@@ -2,6 +2,7 @@ package edu.westga.cs3211.p1;
 
 import java.io.IOException;
 
+import edu.westga.cs3211.p1.view.ViewConstants;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.stage.Stage;
@@ -14,27 +15,32 @@ import javafx.scene.layout.Pane;
  * @version Fall 2025
  */
 public class Main extends Application {
-
-	private static final String WINDOW_TITLE = "Inventorious";
-	private static final String GUI_FXML = "view/login.fxml";
+	
+	private Scene scene;
+	private Stage primaryStage;
 
 	@Override
 	public void start(Stage primaryStage) {
-		try {
-			Pane root = this.loadGui();
-			Scene scene = new Scene(root);
+		this.primaryStage = primaryStage;
+		this.setScene(ViewConstants.LOGIN_FXML);
+	}
 
-			primaryStage.setScene(scene);
-			primaryStage.setTitle(WINDOW_TITLE);
-			primaryStage.show();
+	private void setScene(String layoutLocation) {
+		try {
+			Pane root = this.loadGui(layoutLocation);
+			this.scene = new Scene(root);
+
+			this.primaryStage.setScene(this.scene);
+			this.primaryStage.setTitle(ViewConstants.WINDOW_TITLE);
+			this.primaryStage.show();
 		} catch (Exception exc) {
 			exc.printStackTrace();
 		}
 	}
 
-	private Pane loadGui() throws IOException {
+	private Pane loadGui(String fxmlLocation) throws IOException {
 		FXMLLoader loader = new FXMLLoader();
-		loader.setLocation(getClass().getResource(GUI_FXML));
+		loader.setLocation(getClass().getResource(fxmlLocation));
 		
 		return (Pane) loader.load();
 	}
