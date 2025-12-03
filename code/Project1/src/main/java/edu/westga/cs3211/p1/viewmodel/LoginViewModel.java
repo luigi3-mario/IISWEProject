@@ -45,10 +45,16 @@ public class LoginViewModel {
 	public StringProperty textFieldProperty() {
 		return this.textFieldProperty;
 	}
+	/**
+	 * Checks login credentials when submit is clicked
+	 */
 	
 	public void onSubmit() {
 		this.input = this.textFieldProperty.getValue();
 	}
+	/**
+	 * Checks login credentials
+	 */
 	
 	public void tryLogin() {
 		this.userName = this.scanner.nextLine();
