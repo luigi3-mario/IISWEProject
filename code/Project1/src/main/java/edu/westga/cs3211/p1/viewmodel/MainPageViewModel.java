@@ -15,7 +15,7 @@ public class MainPageViewModel {
 	}
 	
 	public void ask(String message) {
-		this.output.setValue(Message);
+		this.output.setValue(message);
 	}
 	
 	public StringProperty output() {

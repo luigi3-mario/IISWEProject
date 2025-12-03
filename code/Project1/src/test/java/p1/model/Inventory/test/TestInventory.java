@@ -28,9 +28,9 @@ class TestInventory {
 	@Test
 	void testContainsAft() {
 		assert(this.inventory.getCompartments().equals(this.compartments));
-		assert(this.inventory.availableCompartments(StockItem.defaultItem).contains(aft));
-		assertFalse(this.inventory.availableCompartments(StockItem.defaultItem).contains(noSpace));
-		assertFalse(this.inventory.availableCompartments(StockItem.defaultFlammable).contains(aft));
+		assert(this.inventory.availableCompartments(StockItem.DEFAULT_ITEM).contains(aft));
+		assertFalse(this.inventory.availableCompartments(StockItem.DEFAULT_ITEM).contains(noSpace));
+		assertFalse(this.inventory.availableCompartments(StockItem.DEFAULT_FLAMMABLE).contains(aft));
 	}
 
 }

@@ -11,12 +11,12 @@ class TestCheckCredentials {
 
 	@Test
 	void testQuarterMasterCanAddStock() {
-		assert(CheckCredentials.credentialsForAddStock.check(CurrentCrew.quarterMaster1));
+		assert(CheckCredentials.CREDENTIALS_FOR_ADD_STOCK.check(CurrentCrew.quarterMaster1));
 	}
 	
 	@Test
 	void testCrewMateCannotSeeLog() {
-		assertFalse(CheckCredentials.credentialsForReviewLog.check(CurrentCrew.crewMate1));
+		assertFalse(CheckCredentials.CREDENTIALS_FOR_REVIEW_LOG.check(CurrentCrew.crewMate1));
 	}
 
 }

@@ -1,6 +1,5 @@
 package edu.westga.cs3211.p1.viewmodel;
 
-import java.io.InputStream;
 import java.io.StringReader;
 import java.util.Scanner;
 
