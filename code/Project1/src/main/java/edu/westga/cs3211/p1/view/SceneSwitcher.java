@@ -27,4 +27,15 @@ public class SceneSwitcher {
 			exception.printStackTrace();
 		}
 	}
+	
+	/**
+	 * Switches the stage's scene to the one stored in FXML at newScene and transfers data to the stage.
+	 * @param stage
+	 * @param newScene
+	 * @param data
+	 */
+	public static void SwitchScenesAndSendData(Stage stage, String newScene, Object data) {
+		SwitchScenes(stage, newScene);
+		stage.setUserData(data);
+	}
 }

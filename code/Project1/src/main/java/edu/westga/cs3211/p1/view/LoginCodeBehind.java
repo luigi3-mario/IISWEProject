@@ -55,7 +55,8 @@ public class LoginCodeBehind {
 	void loginButtonClick() {
 		this.viewModel.TryLogin();
 		if(!this.viewModel.failedLoginProperty().get()) {
-			SceneSwitcher.SwitchScenes((Stage)this.submitButton.getScene().getWindow(), ViewConstants.LANDING_FXML);
+			SceneSwitcher.SwitchScenesAndSendData((Stage)this.submitButton.getScene().getWindow(),
+					ViewConstants.LANDING_FXML, this.viewModel.sessionManager());
 		}
 	}
 }

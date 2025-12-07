@@ -1,7 +1,5 @@
 package edu.westga.cs3211.p1.viewmodel;
 
-import java.io.StringReader;
-
 import edu.westga.cs3211.p1.model.security.SessionManager;
 import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.SimpleBooleanProperty;
@@ -20,13 +18,7 @@ public class LoginViewModel {
 	private StringProperty usernameProperty;
 	private StringProperty passwordProperty;
 	private BooleanProperty failedLoginProperty;
-	private SessionManager loginModel;
-	
-	private String userName;
-	private String password;
-	
-	private String input;
-	private StringReader reader;
+	private SessionManager sessionManager;
 
 	/**
 	 * Instantiates a new login view model.
@@ -35,7 +27,7 @@ public class LoginViewModel {
 		this.usernameProperty = new SimpleStringProperty("");
 		this.passwordProperty = new SimpleStringProperty("");
 		this.failedLoginProperty = new SimpleBooleanProperty(false);
-		this.loginModel = new SessionManager();
+		this.sessionManager = new SessionManager();
 	}
 
 	/**
@@ -63,6 +55,14 @@ public class LoginViewModel {
 	 * Checks login credentials
 	 */
 	public void TryLogin() {
-		this.failedLoginProperty.set(!this.loginModel.tryLogin(this.usernameProperty.get(), this.passwordProperty.get()));
+		this.failedLoginProperty.set(!this.sessionManager.tryLogin(this.usernameProperty.get(), this.passwordProperty.get()));
+	}
+	
+	/**
+	 * gets the session manager
+	 * @return the session manager
+	 */
+	public SessionManager sessionManager() {
+		return this.sessionManager;
 	}
 }
