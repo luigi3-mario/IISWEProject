@@ -1,0 +1,54 @@
+package edu.westga.cs3211.p1.view;
+
+import edu.westga.cs3211.p1.model.security.SessionManager;
+import edu.westga.cs3211.p1.viewmodel.LandingPageViewModel;
+import edu.westga.cs3211.p1.viewmodel.ViewModel;
+import javafx.fxml.FXML;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+
+public class LandingPageCodeBehind extends CodeBehind{
+	
+	@FXML
+	private Button addStockButton;
+	
+	@FXML
+	private Button viewLogButton;
+	
+	@FXML
+	private Label currentCrewMateLabel;
+	
+	private LandingPageViewModel viewModel;
+	
+	public LandingPageCodeBehind() {
+		this.viewModel = new LandingPageViewModel();
+	}
+	
+	@FXML
+	void initialize() {
+		this.bindComponentsToViewModel();
+	}
+	
+	private void bindComponentsToViewModel() {
+		this.currentCrewMateLabel.textProperty().bindBidirectional(this.viewModel.userNameProperty());
+	}
+
+	/**
+	 * sets the ViewModel's model
+	 * @param model: the model
+	 */
+	@Override
+	public void setModel(SessionManager model) {
+		this.viewModel.setModel(model);
+		
+	}
+
+	/**
+	 * gets the viewModel
+	 * @return the viewModel
+	 */
+	@Override
+	public ViewModel getViewModel() {
+		return this.viewModel;
+	}
+}

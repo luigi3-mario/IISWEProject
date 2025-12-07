@@ -13,12 +13,11 @@ import javafx.beans.property.StringProperty;
  * @version Fall 2025
  */
 
-public class LoginViewModel {
+public class LoginViewModel extends ViewModel {
 
 	private StringProperty usernameProperty;
 	private StringProperty passwordProperty;
 	private BooleanProperty failedLoginProperty;
-	private SessionManager sessionManager;
 
 	/**
 	 * Instantiates a new login view model.
@@ -27,7 +26,7 @@ public class LoginViewModel {
 		this.usernameProperty = new SimpleStringProperty("");
 		this.passwordProperty = new SimpleStringProperty("");
 		this.failedLoginProperty = new SimpleBooleanProperty(false);
-		this.sessionManager = new SessionManager();
+		super.setModel(new SessionManager());
 	}
 
 	/**
@@ -55,14 +54,6 @@ public class LoginViewModel {
 	 * Checks login credentials
 	 */
 	public void TryLogin() {
-		this.failedLoginProperty.set(!this.sessionManager.tryLogin(this.usernameProperty.get(), this.passwordProperty.get()));
-	}
-	
-	/**
-	 * gets the session manager
-	 * @return the session manager
-	 */
-	public SessionManager sessionManager() {
-		return this.sessionManager;
+		this.failedLoginProperty.set(!super.getModel().tryLogin(this.usernameProperty.get(), this.passwordProperty.get()));
 	}
 }

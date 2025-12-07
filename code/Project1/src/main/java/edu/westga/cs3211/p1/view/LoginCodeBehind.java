@@ -1,6 +1,8 @@
 package edu.westga.cs3211.p1.view;
 
+import edu.westga.cs3211.p1.model.security.SessionManager;
 import edu.westga.cs3211.p1.viewmodel.LoginViewModel;
+import edu.westga.cs3211.p1.viewmodel.ViewModel;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -14,7 +16,7 @@ import javafx.stage.Stage;
  * @author CS 3211
  * @version Fall 2025
  */
-public class LoginCodeBehind {
+public class LoginCodeBehind extends CodeBehind{
 
 	@FXML
 	private TextField usernameTextField;
@@ -55,8 +57,24 @@ public class LoginCodeBehind {
 	void loginButtonClick() {
 		this.viewModel.TryLogin();
 		if(!this.viewModel.failedLoginProperty().get()) {
-			SceneSwitcher.SwitchScenesAndSendData((Stage)this.submitButton.getScene().getWindow(),
-					ViewConstants.LANDING_FXML, this.viewModel.sessionManager());
+			this.SwitchScenes((Stage) this.submitButton.getScene().getWindow(), ViewConstants.LANDING_FXML);
 		}
+	}
+
+	@Override
+	/**
+	 * sets the ViewModel's model
+	 */
+	public void setModel(SessionManager model) {
+		this.viewModel.setModel(model);
+	}
+
+	@Override
+	/**
+	 * gets the ViewModel
+	 * @return the ViewModel
+	 */
+	public ViewModel getViewModel() {
+		return this.viewModel;
 	}
 }

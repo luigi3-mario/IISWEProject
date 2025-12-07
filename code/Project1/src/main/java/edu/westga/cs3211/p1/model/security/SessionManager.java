@@ -38,4 +38,8 @@ public class SessionManager {
 			return false;
 		}
 	}
+	
+	public CrewMate getSignedInCrewMate() {
+		return this.signedInCrewMate;
+	}
 }
