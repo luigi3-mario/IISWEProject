@@ -1,9 +1,14 @@
 package edu.westga.cs3211.p1.view;
 
+import java.util.List;
+
+import edu.westga.cs3211.p1.model.Inventory.Compartment;
+import edu.westga.cs3211.p1.model.Inventory.StockItem;
 import edu.westga.cs3211.p1.model.security.SessionManager;
 import edu.westga.cs3211.p1.viewmodel.AddStockViewModel;
 import edu.westga.cs3211.p1.viewmodel.LandingPageViewModel;
 import edu.westga.cs3211.p1.viewmodel.ViewModel;
+import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
@@ -39,14 +44,23 @@ public class AddStockCodeBehind extends CodeBehind{
 	private DatePicker expirationDate;
 	
 	@FXML
-	private ListView validCompartments;
+	private Label warningDialogue;
+	
+	@FXML
+	private ListView<Compartment> validCompartments;
 	
 	private AddStockViewModel viewModel;
+	
+	private StockItem pendingStock;
 	
 	public AddStockCodeBehind() {
 		this.viewModel = new AddStockViewModel();
 	}
 	
+	@FXML
+	void initialize() {
+		
+	}
 
 	/**
 	 * sets the ViewModel's model
@@ -55,7 +69,6 @@ public class AddStockCodeBehind extends CodeBehind{
 	@Override
 	public void setModel(SessionManager model) {
 		this.viewModel.setModel(model);
-		
 	}
 
 	/**
@@ -74,10 +87,25 @@ public class AddStockCodeBehind extends CodeBehind{
 	
 	@FXML
 	void findCompartments() {
-		
+		this.generateStockToAdd();
+		List<Compartment> availableCompartments = this.viewModel.availableCompartments(pendingStock);
+		this.validCompartments.setItems(FXCollections.observableList(availableCompartments));
 	}
 	
 	@FXML void addStock() {
 		
+	}
+	
+	private void generateStockToAdd() {
+		if (this.stockName.getText().isEmpty()) {
+			this.warningDialogue.setText("Please provide a stock name.");
+			return;
+		}
+		if (this.stockAmount.getText().isEmpty()) {
+			this.warningDialogue.setText("Please provide a stock amount.");
+			return;
+		}
+		this.pendingStock = new StockItem(this.stockName.getText(), Integer.parseInt(this.stockAmount.getText()), 
+				this.isPerishable.isSelected(), this.isFlammable.isSelected(), this.isLiquid.isSelected());
 	}
 }

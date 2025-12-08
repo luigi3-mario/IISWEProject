@@ -24,9 +24,10 @@
       <CheckBox fx:id="isLiquid" layoutX="77.0" layoutY="215.0" mnemonicParsing="false" text="Liquid?" />
       <Button fx:id="returnToLanding" layoutX="29.0" layoutY="14.0" mnemonicParsing="false" onAction="#returnToLanding" text="Back" />
       <ListView fx:id="validCompartments" layoutX="222.0" layoutY="77.0" prefHeight="200.0" prefWidth="200.0" />
-      <DatePicker fx:id="expirationDate" layoutX="29.0" layoutY="246.0" prefHeight="26.0" prefWidth="123.0" />
+      <DatePicker fx:id="expirationDate" layoutX="22.0" layoutY="250.0" prefHeight="26.0" prefWidth="123.0" />
       <Button layoutX="65.0" layoutY="298.0" mnemonicParsing="false" onAction="#findCompartments" text="Search" />
       <Button layoutX="296.0" layoutY="298.0" mnemonicParsing="false" onAction="#addStock" text="Add" />
+      <Label fx:id="warningDialogue" layoutX="29.0" layoutY="334.0" prefHeight="18.0" prefWidth="123.0" textFill="RED" />
       	</children>
 
 
