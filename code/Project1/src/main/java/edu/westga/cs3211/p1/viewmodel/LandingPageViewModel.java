@@ -29,5 +29,4 @@ public class LandingPageViewModel extends ViewModel{
 	public StringProperty userNameProperty() {
 		return this.userNameProperty;
 	}
-
 }
