@@ -6,7 +6,6 @@ import edu.westga.cs3211.p1.model.Inventory.Compartment;
 import edu.westga.cs3211.p1.model.Inventory.StockItem;
 import edu.westga.cs3211.p1.model.security.SessionManager;
 import edu.westga.cs3211.p1.viewmodel.AddStockViewModel;
-import edu.westga.cs3211.p1.viewmodel.LandingPageViewModel;
 import edu.westga.cs3211.p1.viewmodel.ViewModel;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
@@ -59,7 +58,11 @@ public class AddStockCodeBehind extends CodeBehind{
 	
 	@FXML
 	void initialize() {
-		
+		this.bindComponentsToViewModel();
+	}
+	
+	private void bindComponentsToViewModel() {
+		this.currentCrewMateLabel.textProperty().bindBidirectional(this.viewModel.userNameProperty());
 	}
 
 	/**
@@ -87,25 +90,54 @@ public class AddStockCodeBehind extends CodeBehind{
 	
 	@FXML
 	void findCompartments() {
-		this.generateStockToAdd();
+		if(!this.generateValidStockToAdd()) {
+			return;
+		}
 		List<Compartment> availableCompartments = this.viewModel.availableCompartments(pendingStock);
 		this.validCompartments.setItems(FXCollections.observableList(availableCompartments));
+		if (availableCompartments.isEmpty()) {
+			this.warningDialogue.setText("Could not find compartment to store stock- please provide different stock data.");
+		}
 	}
 	
 	@FXML void addStock() {
-		
+		Compartment selectedCompartment = this.validCompartments.getSelectionModel().getSelectedItem();
+		if (this.pendingStock != null || selectedCompartment != null) {
+			this.viewModel.addItem(this.pendingStock, selectedCompartment);
+			this.resetFields();
+		} else {
+			return;
+		}
 	}
 	
-	private void generateStockToAdd() {
+	private boolean generateValidStockToAdd() {
 		if (this.stockName.getText().isEmpty()) {
 			this.warningDialogue.setText("Please provide a stock name.");
-			return;
+			return false;
 		}
 		if (this.stockAmount.getText().isEmpty()) {
 			this.warningDialogue.setText("Please provide a stock amount.");
-			return;
+			return false;
+		}
+		if (this.isPerishable.isSelected() && this.expirationDate.getValue() == null) {
+			this.warningDialogue.setText("Please provide expiration date for perishable stock.");
+			return false;
 		}
 		this.pendingStock = new StockItem(this.stockName.getText(), Integer.parseInt(this.stockAmount.getText()), 
 				this.isPerishable.isSelected(), this.isFlammable.isSelected(), this.isLiquid.isSelected());
+		if (this.expirationDate.getValue() != null) {
+			this.pendingStock.setExpirationDate(this.expirationDate.getValue());
+		}
+		return true;
+	}
+	
+	private void resetFields() {
+		this.pendingStock = null;
+		this.stockName.setText("");
+		this.stockAmount.setText("");
+		this.isPerishable.setSelected(false);
+		this.isFlammable.setSelected(false);
+		this.isLiquid.setSelected(false);
+		this.validCompartments.setItems(null);
 	}
 }

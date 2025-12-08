@@ -122,6 +122,6 @@ public class Compartment {
 	 */
 	
 	public String toString() {
-		return this.name + ", Storage: " + this.remainingCapacity + "/" + this.capacity;
+		return this.name + ", Storage left: " + this.remainingCapacity + "/" + this.capacity;
 	}
 }
