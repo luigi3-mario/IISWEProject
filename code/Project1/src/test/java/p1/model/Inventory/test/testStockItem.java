@@ -2,6 +2,8 @@ package p1.model.Inventory.test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.time.LocalDate;
+
 import org.junit.jupiter.api.Test;
 
 import edu.westga.cs3211.p1.model.Inventory.StockItem;
@@ -12,16 +14,18 @@ class testStockItem {
 	@Test
 	void testPerishableItem() {
 		StockItem item = new StockItem("testItem", 6, true, true, true);
-		item.setExpirationDate("20 AUG 2015");
-		assert(item.getExpirationDate().equals("20 AUG 2015"));
+		LocalDate testDate = LocalDate.of(2015, 8, 20);
+		item.setExpirationDate(testDate);
+		assert(item.getExpirationDate().equals(testDate));
 	}
 	
 	@Test
 	void testNonPerishableItem() {
 		StockItem item = new StockItem("testItem", 5, false, false, false);
+		LocalDate testDate = LocalDate.of(1983, 1, 1);
 		assertThrows(UnsupportedOperationException.class, 
 				() -> {
-					item.setExpirationDate("this should fail");
+					item.setExpirationDate(testDate);
 				});
 	}
 	

@@ -118,10 +118,10 @@ public class Compartment {
 	}
 	/**
 	 * the string representing the compartment
-	 * @return the string rtepresentation of the Compartment
+	 * @return the string representation of the Compartment
 	 */
 	
 	public String toString() {
-		return this.name;
+		return this.name + ", Storage left: " + this.remainingCapacity + "/" + this.capacity;
 	}
 }

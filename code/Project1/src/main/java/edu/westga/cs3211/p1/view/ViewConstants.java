@@ -10,4 +10,5 @@ public class ViewConstants {
 	public static final String WINDOW_TITLE = "Inventorious";
 	public static final String LOGIN_FXML = "view/login.fxml";
 	public static final String LANDING_FXML = "view/landingPage.fxml";
+	public static final String ADDSTOCK_FXML = "view/addStock.fxml";
 }
