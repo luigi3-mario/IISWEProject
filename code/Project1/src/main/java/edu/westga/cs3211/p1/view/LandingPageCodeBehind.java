@@ -32,6 +32,7 @@ public class LandingPageCodeBehind extends CodeBehind{
 	
 	private void bindComponentsToViewModel() {
 		this.currentCrewMateLabel.textProperty().bindBidirectional(this.viewModel.userNameProperty());
+		this.viewLogButton.disableProperty().bindBidirectional(this.viewModel.logButtonDisabled());
 	}
 
 	/**
@@ -41,7 +42,6 @@ public class LandingPageCodeBehind extends CodeBehind{
 	@Override
 	public void setModel(SessionManager model) {
 		this.viewModel.setModel(model);
-		
 	}
 
 	/**
