@@ -13,7 +13,7 @@ public class AddStockViewModel extends ViewModel{
 private StringProperty userNameProperty;
 	
 	/**
-	 * Constructor for the LandingPageViewModel
+	 * Constructor for the AddStockViewModel
 	 */
 	public AddStockViewModel() {
 		this.userNameProperty = new SimpleStringProperty("");
@@ -25,15 +25,29 @@ private StringProperty userNameProperty;
 		this.userNameProperty.set(model.getSignedInCrewMate().getName());
 	}
 	
+	/**
+	 * Gets the session username.
+	 * @return Logged in username
+	 */
 	public StringProperty userNameProperty() {
 		return this.userNameProperty;
 	}
 	
+	/**
+	 * Searches the session's inventory for compartments that can store a given stock item.
+	 * @param toAdd StockItem to compare against the inventory
+	 * @return List of compartments that can hold the item.
+	 */
 	public List<Compartment> availableCompartments(StockItem toAdd) {
 		Inventory currInventory = this.getModel().getInventory();
 		return currInventory.availableCompartments(toAdd);
 	}
 	
+	/**
+	 * Attempts to add the given stock item to a given compartment
+	 * @param toAdd StockItem to store
+	 * @param chosenComp Compartment to store stock in
+	 */
 	public void addItem(StockItem toAdd, Compartment chosenComp) {
 		chosenComp.addItem(toAdd);
 	}

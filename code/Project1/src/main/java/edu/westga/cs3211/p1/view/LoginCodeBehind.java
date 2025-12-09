@@ -11,12 +11,12 @@ import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
 /**
- * The Class CodeBehind.
+ * The codebehind class tied to the login page.
  * 
  * @author CS 3211
  * @version Fall 2025
  */
-public class LoginCodeBehind extends CodeBehind{
+public class LoginCodeBehind extends CodeBehind {
 
 	@FXML
 	private TextField usernameTextField;
@@ -33,7 +33,7 @@ public class LoginCodeBehind extends CodeBehind{
 	private LoginViewModel viewModel;
 
 	/**
-	 * Instantiates a new greeting code behind.
+	 * Instantiates a new login codebehind.
 	 * 
 	 * @precondition none
 	 * @precondition none
@@ -55,8 +55,8 @@ public class LoginCodeBehind extends CodeBehind{
 	
 	@FXML
 	void loginButtonClick() {
-		this.viewModel.TryLogin();
-		if(!this.viewModel.failedLoginProperty().get()) {
+		this.viewModel.tryLogin();
+		if (!this.viewModel.failedLoginProperty().get()) {
 			this.SwitchScenes((Stage) this.submitButton.getScene().getWindow(), ViewConstants.LANDING_FXML);
 		}
 	}

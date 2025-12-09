@@ -8,7 +8,13 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.stage.Stage;
 
-public class LandingPageCodeBehind extends CodeBehind{
+/**
+ * The codebehind class tied to the landing page.
+ * 
+ * @author Cade Allred 
+ * @version 6 Dec 2025
+ */
+public class LandingPageCodeBehind extends CodeBehind {
 	
 	@FXML
 	private Button addStockButton;
@@ -21,6 +27,12 @@ public class LandingPageCodeBehind extends CodeBehind{
 	
 	private LandingPageViewModel viewModel;
 	
+	/**
+	 * Instantiates a new landing codebehind.
+	 * 
+	 * @precondition none
+	 * @precondition none
+	 */
 	public LandingPageCodeBehind() {
 		this.viewModel = new LandingPageViewModel();
 	}
@@ -36,7 +48,7 @@ public class LandingPageCodeBehind extends CodeBehind{
 
 	/**
 	 * sets the ViewModel's model
-	 * @param model: the model
+	 * @param model the model
 	 */
 	@Override
 	public void setModel(SessionManager model) {

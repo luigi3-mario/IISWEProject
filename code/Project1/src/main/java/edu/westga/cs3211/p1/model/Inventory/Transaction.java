@@ -52,6 +52,14 @@ public class Transaction {
 	}
 	
 	/**
+	 * the compartment that the item was added to
+	 * @return compartment
+	 */
+	public Compartment getWhereAdded() {
+		return this.compartment;
+	}
+	
+	/**
 	 * checks if the Transaction took place within the specified times 
 	 * @param beginning the beginning
 	 * @param end the end

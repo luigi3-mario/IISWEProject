@@ -1,7 +1,9 @@
 package edu.westga.cs3211.p1.viewmodel;
 
 import edu.westga.cs3211.p1.model.security.SessionManager;
-/**
+
+/** Abstract class that viewmodels inherit from.
+ * Primarily stores the status of the current session.
  * @author Cade Allred
  * @version 7 Dec 2025
  */
