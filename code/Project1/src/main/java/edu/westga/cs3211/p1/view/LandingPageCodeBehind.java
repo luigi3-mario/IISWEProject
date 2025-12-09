@@ -44,6 +44,7 @@ public class LandingPageCodeBehind extends CodeBehind {
 	
 	private void bindComponentsToViewModel() {
 		this.currentCrewMateLabel.textProperty().bindBidirectional(this.viewModel.userNameProperty());
+		this.viewLogButton.disableProperty().bindBidirectional(this.viewModel.logButtonDisabled());
 	}
 
 	/**
@@ -53,7 +54,6 @@ public class LandingPageCodeBehind extends CodeBehind {
 	@Override
 	public void setModel(SessionManager model) {
 		this.viewModel.setModel(model);
-		
 	}
 
 	/**
@@ -68,5 +68,10 @@ public class LandingPageCodeBehind extends CodeBehind {
 	@FXML
 	void addStockSwitch() {
 		this.SwitchScenes((Stage) this.addStockButton.getScene().getWindow(), ViewConstants.ADDSTOCK_FXML);
+	}
+	
+	@FXML
+	void viewLogSwitch() {
+		this.SwitchScenes((Stage) this.viewLogButton.getScene().getWindow(), ViewConstants.SHIPLOG_FXML);
 	}
 }

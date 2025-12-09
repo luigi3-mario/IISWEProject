@@ -52,6 +52,11 @@ public class Transaction {
 	}
 	
 	/**
+	 * Sets whenAdded for test purposes.
+	 * @param whenAdded when the stockItem was added
+	 */
+	public void setWhenAdded(LocalDateTime whenAdded) {
+		this.whenAdded = whenAdded;
 	 * the compartment that the item was added to
 	 * @return compartment
 	 */
@@ -67,5 +72,18 @@ public class Transaction {
 	 */
 	public Boolean isInTimeRange(LocalDateTime beginning, LocalDateTime end) {
 		return (this.whenAdded.isAfter(beginning) && this.whenAdded.isBefore(end));
+	}
+	
+	/**
+	 * ToString method for the Transaction class
+	 * @return a String representing the Transaction
+	 */
+	public String toString() {
+		String message = "%s: %s added %d of \"%s\" to compartment \"%s\"\nFlammable: %s, Liquid: %s";
+		return(String.format(message, this.whenAdded.toString(), this.addedBy.getName(),
+				this.addedItem.getAmount(),this.addedItem.getType(),
+				this.compartment.getName(), this.whenAdded.toString(),
+				this.addedItem.getIsFlammable().toString(),
+				this.addedItem.getIsLiquid().toString()));
 	}
 }

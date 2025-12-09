@@ -1,6 +1,7 @@
 package edu.westga.cs3211.p1.viewmodel;
 
 import edu.westga.cs3211.p1.model.security.SessionManager;
+import javafx.beans.binding.BooleanBinding;
 import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.SimpleBooleanProperty;
 import javafx.beans.property.SimpleStringProperty;
@@ -18,6 +19,8 @@ public class LoginViewModel extends ViewModel {
 	private StringProperty usernameProperty;
 	private StringProperty passwordProperty;
 	private BooleanProperty failedLoginProperty;
+	private BooleanProperty loginButtonDisabledProperty;
+	private BooleanBinding oneFieldNotFilled;
 
 	/**
 	 * Instantiates a new login view model.
@@ -26,6 +29,9 @@ public class LoginViewModel extends ViewModel {
 		this.usernameProperty = new SimpleStringProperty("");
 		this.passwordProperty = new SimpleStringProperty("");
 		this.failedLoginProperty = new SimpleBooleanProperty(false);
+		this.oneFieldNotFilled = this.usernameProperty.isEmpty().or(this.passwordProperty.isEmpty());
+		this.loginButtonDisabledProperty = new SimpleBooleanProperty(true);
+		this.loginButtonDisabledProperty.bind(this.oneFieldNotFilled);
 		super.setModel(new SessionManager());
 	}
 	
@@ -52,6 +58,14 @@ public class LoginViewModel extends ViewModel {
 	 */
 	public BooleanProperty failedLoginProperty() {
 		return this.failedLoginProperty;
+	}
+	
+	/**
+	 * gets the loginButtonDisabledProperty
+	 * @return
+	 */
+	public BooleanProperty loginButtonDisabledProperty() {
+		return this.loginButtonDisabledProperty;
 	}
 	
 	/**

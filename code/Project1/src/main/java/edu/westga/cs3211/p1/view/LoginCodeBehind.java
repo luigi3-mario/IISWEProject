@@ -51,6 +51,7 @@ public class LoginCodeBehind extends CodeBehind {
 		this.usernameTextField.textProperty().bindBidirectional(this.viewModel.textFieldProperty());
 		this.passwordField.textProperty().bindBidirectional(this.viewModel.passwordProperty());
 		this.failedLoginLabel.visibleProperty().bind(this.viewModel.failedLoginProperty());
+		this.submitButton.disableProperty().bindBidirectional(this.viewModel.loginButtonDisabledProperty());
 	}
 	
 	@FXML

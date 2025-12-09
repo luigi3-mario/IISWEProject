@@ -16,6 +16,7 @@ public class Log {
 	/**
 	 * Constructor for the log
 	 */
+	
 	public Log() {
 		this.transactions = new ArrayList<Transaction>();
 	}
