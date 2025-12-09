@@ -17,7 +17,13 @@ import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
-public class AddStockCodeBehind extends CodeBehind{
+/**
+ * The codebehind class tied to the add stock page.
+ * 
+ * @author Connor Baesman
+ * @version 8 Dec 2025
+ */
+public class AddStockCodeBehind extends CodeBehind {
 	@FXML
 	private Button returnToLanding;
 	
@@ -52,6 +58,12 @@ public class AddStockCodeBehind extends CodeBehind{
 	
 	private StockItem pendingStock;
 	
+	/**
+	 * Instantiates a new add stock codebehind.
+	 * 
+	 * @precondition none
+	 * @precondition none
+	 */
 	public AddStockCodeBehind() {
 		this.viewModel = new AddStockViewModel();
 	}
@@ -67,7 +79,7 @@ public class AddStockCodeBehind extends CodeBehind{
 
 	/**
 	 * sets the ViewModel's model
-	 * @param model: the model
+	 * @param model the model
 	 */
 	@Override
 	public void setModel(SessionManager model) {
@@ -83,23 +95,35 @@ public class AddStockCodeBehind extends CodeBehind{
 		return this.viewModel;
 	}
 	
+	/**
+	 * Switches the scene back to the Landing Page.
+	 */
 	@FXML
 	void returnToLanding() {
 		this.SwitchScenes((Stage) this.returnToLanding.getScene().getWindow(), ViewConstants.LANDING_FXML);
 	}
 	
+	/**
+	 * Sorts through the current inventory to find compartments that can store the input stock item, then displays the compartments.
+	 * If stock could not be generated correctly, system indicates what field needs to change.
+	 * If no compartments exist that can store the item, the system will say such.
+	 */
 	@FXML
 	void findCompartments() {
-		if(!this.generateValidStockToAdd()) {
+		if (!this.generateValidStockToAdd()) {
 			return;
 		}
-		List<Compartment> availableCompartments = this.viewModel.availableCompartments(pendingStock);
+		List<Compartment> availableCompartments = this.viewModel.availableCompartments(this.pendingStock);
 		this.validCompartments.setItems(FXCollections.observableList(availableCompartments));
 		if (availableCompartments.isEmpty()) {
 			this.warningDialogue.setText("Could not find compartment to store stock- please provide different stock data.");
 		}
 	}
 	
+	/**
+	 * Adds the given stock to the selected compartment in the list.
+	 * If no compartment is chosen, or no stock has been successfully created yet, does nothing.
+	 */
 	@FXML void addStock() {
 		Compartment selectedCompartment = this.validCompartments.getSelectionModel().getSelectedItem();
 		if (this.pendingStock != null || selectedCompartment != null) {
@@ -139,5 +163,6 @@ public class AddStockCodeBehind extends CodeBehind{
 		this.isFlammable.setSelected(false);
 		this.isLiquid.setSelected(false);
 		this.validCompartments.setItems(null);
+		this.expirationDate.setValue(null);
 	}
 }

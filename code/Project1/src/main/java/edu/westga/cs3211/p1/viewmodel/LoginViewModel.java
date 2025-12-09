@@ -34,7 +34,7 @@ public class LoginViewModel extends ViewModel {
 		this.loginButtonDisabledProperty.bind(this.oneFieldNotFilled);
 		super.setModel(new SessionManager());
 	}
-
+	
 	/**
 	 * Gets the textField property.
 	 *
@@ -45,7 +45,7 @@ public class LoginViewModel extends ViewModel {
 	}
 	
 	/**
-	 * gets the password property
+	 * Gets the password property.
 	 * @return the contents of the field
 	 */
 	public StringProperty passwordProperty() {
@@ -53,8 +53,8 @@ public class LoginViewModel extends ViewModel {
 	}
 	
 	/**
-	 * gets the failedLoginProperty
-	 * @return
+	 * Gets the failed login property.
+	 * @return the contents of the field. 
 	 */
 	public BooleanProperty failedLoginProperty() {
 		return this.failedLoginProperty;
@@ -71,7 +71,7 @@ public class LoginViewModel extends ViewModel {
 	/**
 	 * Checks login credentials
 	 */
-	public void TryLogin() {
+	public void tryLogin() {
 		this.failedLoginProperty.set(!super.getModel().tryLogin(this.usernameProperty.get(), this.passwordProperty.get()));
 	}
 }

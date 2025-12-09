@@ -116,11 +116,11 @@ public class Compartment {
 			this.remainingCapacity -= item.getAmount();
 		}
 	}
+	
 	/**
 	 * the string representing the compartment
 	 * @return the string representation of the Compartment
 	 */
-	
 	public String toString() {
 		return this.name + ", Storage left: " + this.remainingCapacity + "/" + this.capacity;
 	}

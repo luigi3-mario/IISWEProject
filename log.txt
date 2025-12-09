@@ -1,3 +1,142 @@
+commit daacda56ecfe05a2bfad60fe0190540336432508
+Author: cbaesma1 <cbaesma1@my.westga.edu>
+Date:   Tue Dec 9 04:32:32 2025 -0500
+
+    Documentation updates
+
+commit ed93b0a8b6178d767742e06cac7136ad56b2620d
+Author: cbaesma1 <cbaesma1@my.westga.edu>
+Date:   Tue Dec 9 04:13:53 2025 -0500
+
+    Fixing checkstyle errors
+
+commit 42123195419690f270dd3d63b439fc359d8622f7
+Merge: 65776db a8bc522
+Author: Cade Allred <callred3@my.westga.edu>
+Date:   Tue Dec 9 00:13:32 2025 -0500
+
+    merged code
+
+commit a8bc5224ad5349bac571121f879f22e6cf654a7a
+Merge: 262893d c2956c0
+Author: Cade Joshua Allred <callred3@my.westga.edu>
+Date:   Tue Dec 9 00:01:00 2025 -0500
+
+    Merge pull request #2 from luigi3-mario/add-stock
+    
+    Add stock
+
+commit c2956c02f820ba8163136e38b16293b52882d4f2
+Author: cbaesma1 <cbaesma1@my.westga.edu>
+Date:   Mon Dec 8 05:41:52 2025 -0500
+
+    Stock can now be added into the session inventory
+
+commit a922e201dc5a502286b4f652c75d7af88bebc0c5
+Author: cbaesma1 <cbaesma1@my.westga.edu>
+Date:   Mon Dec 8 04:47:03 2025 -0500
+
+    Can now see a list of valid compartments based on a created stock object
+
+commit 51a8916947e827adcc9353302ef6faa3d3c13d57
+Author: cbaesma1 <cbaesma1@my.westga.edu>
+Date:   Mon Dec 8 03:08:18 2025 -0500
+
+    Forgot to stage files...
+
+commit 262893d1199ba7e19fbfccebba105782a61819d9
+Merge: 80a2bd8 a0055c3
+Author: CBaesman <cbaesma1@my.westga.edu>
+Date:   Sun Dec 7 14:19:06 2025 -0500
+
+    Merge pull request #1 from luigi3-mario/main-page
+
+commit a0055c3cf4d2baf30fd439c7a6ab3deb45df0af2
+Author: Cade Allred <callred3@my.westga.edu>
+Date:   Sun Dec 7 13:39:37 2025 -0500
+
+    Added landing page.
+    Added abstract classes for CodeBehind and ViewModel. these will handle passing the model around when the scene changes.
+
+commit 80a2bd8c9e53e746140f0460c9b5b0e661699f22
+Author: cbaesma1 <cbaesma1@my.westga.edu>
+Date:   Sun Dec 7 02:40:56 2025 -0500
+
+    Test first commit
+
+commit d651b60163bbac07fbd5a6a0cbc6b2c1532d0fe6
+Author: Cade Allred <callred3@my.westga.edu>
+Date:   Sun Dec 7 00:36:46 2025 -0500
+
+    can now send information from one scene to another using SceneSwitcher.SwitchScenesAndSendData
+
+commit dfe89bc7807176c776a29de834f5a4b30238b5e1
+Author: Cade Allred <callred3@my.westga.edu>
+Date:   Sat Dec 6 22:43:40 2025 -0500
+
+    re-added login screen because I (or git) deleted is
+
+commit 65776db575190b2778efe468aff212a56ae624fb
+Author: Cade Allred <callred3@my.westga.edu>
+Date:   Fri Dec 5 18:04:26 2025 -0500
+
+    updated burndown chart
+
+commit f104a466a8678a2e2e9a97129f3e1d40ff5e9515
+Merge: 7d5732b 4068851
+Author: Cade Allred <callred3@my.westga.edu>
+Date:   Wed Dec 3 17:49:43 2025 -0500
+
+    Merge branch 'main' of https://github.com/luigi3-mario/SWE-Project-I
+
+commit 4068851d37ce9d0544dcf5e91eb8754833e9d3e2
+Author: Cade Allred <callred3@my.westga.edu>
+Date:   Wed Dec 3 17:47:33 2025 -0500
+
+    added some files that were put in the wrong place
+
+commit 7d5732ba32d41314841bbb068935bdf760181ba6
+Author: Cade Allred <callred3@my.westga.edu>
+Date:   Wed Dec 3 17:23:01 2025 -0500
+
+    Added some code for scene switching
+
+commit 97f5750dcf0d99575aee4c33606e768057c8c78c
+Author: Cade Allred <callred3@my.westga.edu>
+Date:   Wed Dec 3 15:59:44 2025 -0500
+
+    Began to add login
+
+commit 0ca193e4787b851e679716aaf76eb5aa3b649ffe
+Author: Cade Allred <callred3@my.westga.edu>
+Date:   Mon Nov 17 08:58:46 2025 -0500
+
+    fixed checkstyle
+
+commit 704413d43d1ca510aae4c34a18e387bc014bef2b
+Author: Cade Allred <callred3@my.westga.edu>
+Date:   Mon Nov 17 07:41:25 2025 -0500
+
+    Began adding the interface. I reeeeeeeeeaaaaaaaaaallllllllllly want to make a CLI.
+
+commit ec07226ed0b6344fc90ff5e631638f8cafffb609
+Author: Cade Allred <callred3@my.westga.edu>
+Date:   Mon Nov 17 05:44:45 2025 -0500
+
+    Added the log and its required tests
+
+commit 26ba95d810eed5c89af0fad626cc0f46f7905c31
+Author: Cade Allred <callred3@my.westga.edu>
+Date:   Sun Nov 16 20:47:19 2025 -0500
+
+    Added the model support for StockItem and Compartment. Created stubs for several other classes.
+
+commit 51ea3124c6083f5aaaeadd41497c7f2a07c3b4b2
+Author: Cade Allred <callred3@my.westga.edu>
+Date:   Sat Nov 15 19:49:17 2025 -0500
+
+    Fixed certain files not being included because eclipse was saving in a different place
+
 commit b33189e44c7208f01d440bfa94feb0d732e9843c
 Author: Cade Allred <callred3@my.westga.edu>
 Date:   Sat Nov 15 18:53:18 2025 -0500

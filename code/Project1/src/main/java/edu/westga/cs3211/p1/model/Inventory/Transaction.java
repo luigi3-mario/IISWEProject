@@ -57,6 +57,11 @@ public class Transaction {
 	 */
 	public void setWhenAdded(LocalDateTime whenAdded) {
 		this.whenAdded = whenAdded;
+	 * the compartment that the item was added to
+	 * @return compartment
+	 */
+	public Compartment getWhereAdded() {
+		return this.compartment;
 	}
 	
 	/**

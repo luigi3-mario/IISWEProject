@@ -1,7 +1,6 @@
 package edu.westga.cs3211.p1.model.Inventory;
 
 import java.time.LocalDate;
-import java.util.Date;
 
 /**
  * represents an item in the ship's inventory

@@ -14,21 +14,21 @@ public class Inventory {
 	
 	private List<Compartment> compartments;
 	private Log log;
+	
 	/**
 	 * Constructor for the Inventory
 	 * @param compartments the compartments that are part of the Inventory
 	 */
-	
 	public Inventory(List<Compartment> compartments) {
 		this.compartments = compartments;
 		this.log = new Log();
 	}
+	
 	/**
 	 * gets a list of compartments that can fit a new item
 	 * @param newItem the item being added
 	 * @return a List of compartments that can fit the item
 	 */
-	
 	public List<Compartment> availableCompartments(StockItem newItem) {
 		List<Compartment> compartmentsWithCapacity = new ArrayList<Compartment>();
 		for (Compartment compartment : this.compartments) {
