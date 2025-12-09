@@ -57,4 +57,9 @@ public class LandingPageCodeBehind extends CodeBehind{
 	void addStockSwitch() {
 		this.SwitchScenes((Stage) this.addStockButton.getScene().getWindow(), ViewConstants.ADDSTOCK_FXML);
 	}
+	
+	@FXML
+	void viewLogSwitch() {
+		this.SwitchScenes((Stage) this.viewLogButton.getScene().getWindow(), ViewConstants.SHIPLOG_FXML);
+	}
 }

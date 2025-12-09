@@ -104,7 +104,7 @@ public class TransactionFilter {
 		if(this.selectedCrewMate == null) {
 			return false;
 		}
-		return(transaction.getAddedBy().equals(this.selectedCrewMate));
+		return(!transaction.getAddedBy().equals(this.selectedCrewMate));
 	}
 	
 	public List<Transaction> filter(List<Transaction> items){

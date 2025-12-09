@@ -1,6 +1,9 @@
 package edu.westga.cs3211.p1.model.Crew;
 
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -34,6 +37,14 @@ public class Crew {
 	 */
 	public CrewMate getCrewMateByName(String name) {
 		return this.crewMates.get(name);
+	}
+	
+	/**
+	 * gets a list of the CrewMates
+	 * @return the CrewMates
+	 */
+	public List<CrewMate> getListOfCrewMates(){
+		return new ArrayList<CrewMate>(this.crewMates.values());
 	}
 	
 }

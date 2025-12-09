@@ -39,8 +39,6 @@ public class LandingPageViewModel extends ViewModel{
 	public StringProperty userNameProperty() {
 		return this.userNameProperty;
 	}
-<<<<<<< Updated upstream
-=======
 	
 	/**
 	 * property for whether the current crewmate can see the log
@@ -50,5 +48,4 @@ public class LandingPageViewModel extends ViewModel{
 		return this.logButtonDisabled;
 	}
 
->>>>>>> Stashed changes
 }

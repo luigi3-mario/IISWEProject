@@ -19,7 +19,7 @@
          </font>
       </Label>
       <Button fx:id="addStockButton" layoutX="179.0" layoutY="185.0" mnemonicParsing="false" onAction="#addStockSwitch" text="Add Stock" />
-      <Button fx:id="viewLogButton" layoutX="182.0" layoutY="231.0" mnemonicParsing="false" text="View Log" />
+      <Button fx:id="viewLogButton" layoutX="182.0" layoutY="231.0" mnemonicParsing="false" text="View Log" onAction="#viewLogSwitch" />
       <Label fx:id="currentCrewMateLabel" layoutX="14.0" layoutY="14.0" prefHeight="26.0" prefWidth="123.0" />
       	</children>
 

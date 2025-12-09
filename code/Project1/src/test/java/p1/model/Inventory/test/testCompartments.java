@@ -63,7 +63,7 @@ class testCompartments {
 	
 	@Test
 	void testCompartmentToString() {
-		assert(this.normalCompartment.toString().equals("normalCompartment"));
+		assert(this.normalCompartment.toString().startsWith("normalCompartment, Storage left: "));
 	}
 	
 	@Test
