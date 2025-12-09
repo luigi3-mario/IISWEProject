@@ -1,5 +1,8 @@
 package edu.westga.cs3211.p1.model.Inventory;
 
+import java.time.LocalDate;
+import java.util.Date;
+
 /**
  * represents an item in the ship's inventory
  * @version 17 Nov 2025
@@ -15,7 +18,7 @@ public class StockItem {
 	private Boolean isLiquid;
 	private Boolean isFlammable;
 	private Boolean isPerishable;
-	private String expirationDate;
+	private LocalDate expirationDate;
 	
 	/**
 	 * constructor for the StockItem class
@@ -31,7 +34,7 @@ public class StockItem {
 		this.isPerishable = isPerishable;
 		this.isFlammable = isFlammable;
 		this.isLiquid = isLiquid;
-		this.expirationDate = "n/a";
+		this.expirationDate = null;
 	}
 	
 	/**
@@ -70,7 +73,7 @@ public class StockItem {
 	 * the StockItem's expiration date
 	 * @return the expiration date
 	 */
-	public String getExpirationDate() {
+	public LocalDate getExpirationDate() {
 		return this.expirationDate;
 	}
 
@@ -78,7 +81,7 @@ public class StockItem {
 	 * sets the expiration date
 	 * @param expirationDate the expiration date
 	 */
-	public void setExpirationDate(String expirationDate) {
+	public void setExpirationDate(LocalDate expirationDate) {
 		if (this.isPerishable) {
 			this.expirationDate = expirationDate;
 		} else {

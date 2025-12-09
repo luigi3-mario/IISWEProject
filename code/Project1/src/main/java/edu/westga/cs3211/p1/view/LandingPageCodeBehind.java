@@ -6,6 +6,7 @@ import edu.westga.cs3211.p1.viewmodel.ViewModel;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.stage.Stage;
 
 public class LandingPageCodeBehind extends CodeBehind{
 	
@@ -50,5 +51,10 @@ public class LandingPageCodeBehind extends CodeBehind{
 	@Override
 	public ViewModel getViewModel() {
 		return this.viewModel;
+	}
+	
+	@FXML
+	void addStockSwitch() {
+		this.SwitchScenes((Stage) this.addStockButton.getScene().getWindow(), ViewConstants.ADDSTOCK_FXML);
 	}
 }
